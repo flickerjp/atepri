@@ -1,0 +1,10 @@
+node_modules/
+dist/
+# フォントは同梱しない (v0.5.0)。PCにインストールされたフォントを使う。
+# 生成物サンプル
+samples/sample-output.pdf
+# バイナリ生成物はリポジトリに含めない (生成スクリプトで再生成する)
+# アイコン: scripts/make-icons.py / サンプルExcel: scripts/make-sample-xlsx.py
+public/icons/*.png
+samples/sample.xlsx
+public/sample.xlsx

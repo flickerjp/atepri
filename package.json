@@ -1,0 +1,27 @@
+{
+  "dependencies": {
+    "@pdf-lib/fontkit": "^1.1.1",
+    "pdf-lib": "^1.17.1",
+    "xlsx": "^0.18.5"
+  },
+  "description": "あてプリ: 年賀状・はがき宛名印刷 Chrome拡張",
+  "devDependencies": {
+    "@types/chrome": "^0.0.287",
+    "@types/node": "^26.6.12",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.7"
+  },
+  "name": "nengajo-atena-extension",
+  "private": true,
+  "scripts": {
+    "build": "tsc --noEmit && vite build",
+    "dev": "vite",
+    "sample": "node --import tsx scripts/make-sample.mts",
+    "test": "node --import tsx --test tests/*.test.mts",
+    "verify-sheet": "node --import tsx scripts/verify-sheet.mts",
+    "verify-address": "node --import tsx scripts/verify-address.mts"
+  },
+  "type": "module",
+  "version": "0.5.0"
+}

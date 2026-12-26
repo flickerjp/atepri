@@ -1,0 +1,48 @@
+* { box-sizing: border-box; }
+body { font-family: sans-serif; margin: 0; color: #222; }
+/* ヘッダはえんじ色 (#7D2434) に白抜き文字 (Tone決定、v0.4.15) */
+header { display: flex; gap: 16px; align-items: center; padding: 8px 16px; background: #7D2434; color: #fff; border-bottom: 1px solid #5f1a27; flex-wrap: wrap; }
+header h1 { font-size: 18px; margin: 0; }
+header h1 .version { font-size: 12px; font-weight: normal; color: rgba(255, 255, 255, 0.75); }
+.warn { color: #b00020; }
+.ok { color: #0a7a2f; }
+.print-note { margin: 0; padding: 6px 16px; background: #fff7e0; border-bottom: 1px solid #e0cf8a; font-size: 13px; }
+#font-select { width: 100%; max-width: 100%; }
+#font-note { font-size: 12px; color: #666; margin: 4px 0; }
+#font-note.error { color: #b00020; }
+main { display: grid; grid-template-columns: 300px 1fr 300px; gap: 0; height: calc(100vh - 92px); }
+section { padding: 12px; overflow-y: auto; }
+#pane-list, #pane-settings { border-right: 1px solid #ddd; }
+#pane-settings { border-right: none; border-left: 1px solid #ddd; }
+h2 { font-size: 15px; margin-top: 0; }
+#recipient-list { list-style: none; padding: 0; }
+#recipient-list li { padding: 6px 4px; border-bottom: 1px solid #eee; font-size: 13px; }
+#recipient-list li.disabled { opacity: 0.55; }
+.badge { display: inline-block; padding: 0 6px; border-radius: 8px; font-size: 11px; margin-left: 6px; }
+.badge-mourning { background: #444; color: #fff; }
+.badge-skip { background: #ddd; color: #555; }
+.badge-printed { background: #d7ecd7; color: #256b25; }
+.addr { color: #666; font-size: 12px; }
+.row { display: flex; gap: 8px; margin: 8px 0; flex-wrap: wrap; }
+#preview-frame { width: 100%; height: calc(100% - 130px); min-height: 420px; border: 1px solid #ccc; background: #f5f5f5; }
+fieldset { margin-bottom: 14px; }
+fieldset label { display: block; margin: 6px 0; font-size: 13px; }
+fieldset input[type="text"], fieldset input[type="number"] { width: 100%; }
+/* アライメント欄は項目数が多いので、枠の余白を詰めてコンパクトにする (v0.4.13) */
+#alignment { padding: 6px 10px 8px; }
+/* アライメント欄はグリッド状に整える (v0.4.14、Tone指摘): ラベル列の幅を
+   固定し、全入力欄の幅 (70px) と開始位置 (左端X) を全行で揃える。
+   以前は flex + space-between で、fieldset input[type="number"] の
+   width:100% が .align-row input の width:70px に詳細度で勝ってしまい、
+   入力欄の幅がバラバラだった。#alignment 配下に限定したセレクタで
+   詳細度を上げて 70px を効かせる */
+.align-row { display: grid; grid-template-columns: 1fr 70px; align-items: center; column-gap: 8px; margin: 3px 0; font-size: 12.5px; }
+.align-row span { white-space: nowrap; overflow: hidden; }
+#alignment .align-row input[type="number"] { width: 70px; min-width: 0; }
+button { cursor: pointer; }
+button:disabled { cursor: wait; opacity: 0.6; }
+#pane-list input[type="url"], #pane-list input[type="text"] { width: 100%; }
+#sheet-import { margin-bottom: 10px; }
+#sheet-msg { font-size: 12px; color: #666; margin: 4px 0; }
+#sheet-msg.error { color: #b00020; }
+#sheet-msg.ok { color: #0a7a2f; }

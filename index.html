@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>あてプリ - はがき宛名印刷</title>
+    <link rel="stylesheet" href="./src/style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>あてプリ <small id="app-version" class="version"></small></h1>
+      <span id="sheet-status"></span>
+    </header>
+    <p class="print-note">印刷時は必ず「倍率100% / 用紙に合わせる OFF / はがき (100×148mm)」で印刷してください。</p>
+    <main>
+      <section id="pane-list">
+        <h2>宛名一覧</h2>
+        <fieldset id="sheet-import">
+          <legend>シートURLから取り込む</legend>
+          <label>スプレッドシートURL（またはID）
+            <input id="sheet-url" type="url" placeholder="https://docs.google.com/spreadsheets/d/…" />
+          </label>
+          <label>タブ名
+            <input id="sheet-tab" type="text" value="住所録マスタ" />
+          </label>
+          <div class="row">
+            <button id="btn-sheet-import" type="button">取り込む</button>
+            <button id="btn-sheet-sample" type="button">サンプルシートで試す</button>
+          </div>
+          <p id="sheet-msg" class="note"></p>
+        </fieldset>
+        <label>CSV / Excel取り込み <input id="csv-file" type="file" accept=".csv,.xlsx,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" /></label>
+        <p class="note">Excel（.xlsx）は「住所録マスタ」シート（無ければ先頭シート）を読みます。「2027年賀」のような年度タブがあれば印刷済フラグも反映します。</p>
+        <div class="row">
+          <a href="./sample.csv" download="sample.csv"><button type="button">サンプルCSVをダウンロード</button></a>
+          <a href="./sample.xlsx" download="sample.xlsx"><button type="button">サンプルExcelをダウンロード</button></a>
+        </div>
+        <input id="search" type="search" placeholder="検索（氏名・住所）" />
+        <div class="row">
+          <button id="select-all" type="button">送付対象を全選択</button>
+          <button id="select-none" type="button">選択解除</button>
+        </div>
+        <ul id="recipient-list"></ul>
+      </section>
+      <section id="pane-preview">
+        <h2>プレビュー</h2>
+        <div class="row">
+          <button id="btn-generate" type="button">選択分をPDF生成</button>
+          <button id="btn-download" type="button" disabled>PDFを保存</button>
+          <button id="btn-print" type="button" disabled>印刷用に開く</button>
+          <button id="btn-test" type="button">試し刷りPDF</button>
+        </div>
+        <p id="preview-msg">宛先を選択して「選択分をPDF生成」を押してください。</p>
+        <iframe id="preview-frame" title="PDFプレビュー"></iframe>
+      </section>
+      <section id="pane-settings">
+        <h2>設定 <small>（変更は即時保存・プレビュー再生成）</small></h2>
+        <fieldset>
+          <legend>フォント</legend>
+          <label><input type="radio" name="font-os" value="mac" /> Mac</label>
+          <label><input type="radio" name="font-os" value="windows" /> Windows</label>
+          <label>フォント
+            <select id="font-select"></select>
+          </label>
+          <div><span id="font-status" class="warn">フォント読み込み中…</span></div>
+          <p id="font-note" class="note"></p>
+        </fieldset>
+        <fieldset>
+          <legend>差出人</legend>
+          <label>氏名 <input id="sender-name" type="text" /></label>
+          <label>住所 <input id="sender-address" type="text" /></label>
+          <label>住所2（建物名など） <input id="sender-address2" type="text" /></label>
+          <label>郵便番号 <input id="sender-postal" type="text" inputmode="numeric" placeholder="1234567" /></label>
+          <label><input id="sender-show-name" type="checkbox" /> 氏名を表示</label>
+          <label><input id="sender-show-address" type="checkbox" /> 住所を表示</label>
+          <label><input id="sender-show-postal" type="checkbox" /> 郵便番号を表示（〒123-4567 表記）</label>
+        </fieldset>
+        <fieldset>
+          <legend>文字</legend>
+          <label><input id="kanji-digits" type="checkbox" /> 住所の数字を漢数字に変換（縦書き）</label>
+          <label>敬称のサイズ
+            <select id="honorific-scale">
+              <option value="0.5">小さめ（0.5倍）</option>
+              <option value="0.58">標準（0.58倍）</option>
+              <option value="0.75">大きめ（0.75倍）</option>
+              <option value="1">名前と同じ（1.0倍）</option>
+            </select>
+          </label>
+        </fieldset>
+        <fieldset id="alignment">
+          <legend>アライメント (mm, 0.1単位)</legend>
+          <!-- 数値入力は main.ts で生成 -->
+        </fieldset>
+      </section>
+    </main>
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>

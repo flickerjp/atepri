@@ -1,0 +1,31 @@
+{
+  "action": {
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    },
+    "default_title": "あてプリ（はがき宛名印刷）を開く"
+  },
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "description": "あてプリ: 年賀はがきの宛名を縦書きでPDF生成し、郵便番号枠へ正確に印刷するための拡張機能",
+  "manifest_version": 3,
+  "name": "あてプリ - はがき宛名印刷",
+  "options_page": "index.html",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://docs.google.com/*"
+  ],
+  "version": "0.5.0"
+}
